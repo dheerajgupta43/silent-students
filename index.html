@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Silent Students – Ask freely. Learn without fear.</title>
+<meta name="description" content="Anonymous classroom Q&A platform for psychological safety and fearless learning.">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="phone">
+  <div class="notch"></div>
+
+  <!-- ════════════════ SPLASH ════════════════ -->
+  <div class="screen active" id="screen-splash" style="top:30px;">
+    <div class="splash-logo">🎓</div>
+    <div class="splash-title">Silent Students</div>
+    <div class="splash-sub">Ask freely. Learn without fear.</div>
+    <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+  </div>
+
+  <!-- ════════════════ HOME ════════════════ -->
+  <div class="screen" id="screen-home">
+    <div class="status-bar"><span>9:41</span><span>🔋 100%</span></div>
+    <div class="screen-body">
+      <div class="home-hero">
+        <div class="hero-top">
+          <div>
+            <div class="hero-greeting">Good evening, Scholar 👋</div>
+            <div class="hero-title">Silent Students</div>
+          </div>
+          <button class="dark-toggle" onclick="toggleDark()"><span id="dark-icon">🌙</span></button>
+        </div>
+        <div class="hero-tagline">Ask freely. Learn without fear.<br>Your identity is always protected. 🛡️</div>
+        <div class="hero-stats">
+          <div class="stat-pill"><span class="stat-num">1.2k</span><span class="stat-lbl">Questions</span></div>
+          <div class="stat-pill"><span class="stat-num">98%</span><span class="stat-lbl">Answered</span></div>
+          <div class="stat-pill"><span class="stat-num">340</span><span class="stat-lbl">Students</span></div>
+        </div>
+      </div>
+
+      <div style="padding:16px 20px 0;">
+        <button class="primary-btn" onclick="goTo('screen-ask')" id="ask-cta-btn">✏️ Ask a Question</button>
+      </div>
+
+      <div class="section-pad">
+        <div class="streak-banner" style="margin-top:16px;">
+          <span class="fire">🔥</span>
+          <div class="streak-info">
+            <h4>5-Day Learning Streak!</h4>
+            <p>You've asked questions 5 days in a row. Keep it up!</p>
+          </div>
+        </div>
+
+        <div class="section-title">🔥 Trending Questions <a onclick="goTo('screen-feed')">See all</a></div>
+
+        <div class="card trend-card" onclick="openAnswer(1)">
+          <div class="upvote-pill"><span>⬆️</span><span class="count">42</span></div>
+          <p class="trend-q">Why does the sky appear blue during the day but orange at sunset?</p>
+        </div>
+        <div class="card trend-card" onclick="openAnswer(2)">
+          <div class="upvote-pill"><span>⬆️</span><span class="count">31</span></div>
+          <p class="trend-q">How does photosynthesis convert sunlight into energy?</p>
+        </div>
+        <div class="card trend-card" onclick="openAnswer(4)">
+          <div class="upvote-pill"><span>⬆️</span><span class="count">18</span></div>
+          <p class="trend-q">Can you explain the Pythagorean theorem with an example?</p>
+        </div>
+
+        <div class="section-title">⚡ Quick Access <span></span></div>
+        <div style="display:flex;gap:8px;margin-bottom:16px;">
+          <div class="card" style="flex:1;text-align:center;padding:14px 8px;margin:0;" onclick="goTo('screen-leaderboard')"><div style="font-size:24px;">🏆</div><div style="font-size:11px;font-weight:600;color:var(--sub);margin-top:4px;">Leaderboard</div></div>
+          <div class="card" style="flex:1;text-align:center;padding:14px 8px;margin:0;position:relative;" onclick="goTo('screen-notifications')"><div style="font-size:24px;">🔔</div><span class="notif-badge" style="position:absolute;top:10px;right:10px;">3</span><div style="font-size:11px;font-weight:600;color:var(--sub);margin-top:4px;">Alerts</div></div>
+          <div class="card" style="flex:1;text-align:center;padding:14px 8px;margin:0;" onclick="goTo('screen-profile')"><div style="font-size:24px;">👤</div><div style="font-size:11px;font-weight:600;color:var(--sub);margin-top:4px;">Profile</div></div>
+        </div>
+        <div class="section-title">📚 Browse by Subject</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+          <span class="tag tag-science" style="font-size:13px;padding:8px 14px;border-radius:12px;cursor:pointer;" onclick="goTo('screen-feed')">🔬 Science</span>
+          <span class="tag tag-math" style="font-size:13px;padding:8px 14px;border-radius:12px;cursor:pointer;" onclick="goTo('screen-feed')">📐 Math</span>
+          <span class="tag tag-english" style="font-size:13px;padding:8px 14px;border-radius:12px;cursor:pointer;" onclick="goTo('screen-feed')">📚 English</span>
+          <span class="tag tag-history" style="font-size:13px;padding:8px 14px;border-radius:12px;cursor:pointer;" onclick="goTo('screen-feed')">🌍 History</span>
+        </div>
+
+        <div class="safe-note" style="margin-bottom:20px;">
+          🔒 This is a 100% safe space. All questions are anonymous and moderated.
+        </div>
+      </div>
+    </div>
+    <div class="bottom-nav">
+      <div class="nav-item active" id="nav-home" onclick="goTo('screen-home')"><span class="ni">🏠</span><span class="nl">Home</span><div class="nav-dot"></div></div>
+      <div class="nav-item" id="nav-feed" onclick="goTo('screen-feed');renderFeed('all')"><span class="ni">📋</span><span class="nl">Feed</span><div class="nav-dot"></div></div>
+      <div class="nav-item" id="nav-ask" onclick="goTo('screen-ask')"><span class="ni">✏️</span><span class="nl">Ask</span><div class="nav-dot"></div></div>
+      <div class="nav-item" id="nav-profile" onclick="goTo('screen-profile')"><span class="ni">👤</span><span class="nl">Profile</span><div class="nav-dot"></div></div>
+    </div>
+  </div>
+
+  <!-- ════════════════ ASK ════════════════ -->
+  <div class="screen" id="screen-ask">
+    <div class="status-bar"><span>9:41</span><span>🔋 100%</span></div>
+    <div class="screen-header">
+      <button class="back-btn" onclick="goTo('screen-home',true)">←</button>
+      <span class="header-title">Ask your doubt</span>
+      <div style="width:38px;"></div>
+    </div>
+    <div class="screen-body" style="padding:16px 20px 20px;">
+      <div class="safe-note" style="margin-bottom:16px;">
+        🛡️ Your question is 100% anonymous. No names, no judgment.
+      </div>
+
+      <p class="field-label">How are you feeling?</p>
+      <div class="mood-row" style="margin-bottom:16px;">
+        <div class="mood-btn" onclick="pickMood(this,'confused')">😕<span class="mood-label">Confused</span></div>
+        <div class="mood-btn" onclick="pickMood(this,'curious')">🤔<span class="mood-label">Curious</span></div>
+        <div class="mood-btn" onclick="pickMood(this,'stuck')">😤<span class="mood-label">Stuck</span></div>
+        <div class="mood-btn" onclick="pickMood(this,'anxious')">😰<span class="mood-label">Nervous</span></div>
+      </div>
+
+      <p class="field-label">Your question</p>
+      <textarea id="question-input" rows="5" placeholder="Type your question… no one will judge you 💙" oninput="updateChar(this)" maxlength="300"></textarea>
+      <div class="char-count" id="char-counter">0 / 300</div>
+
+      <p class="field-label" style="margin-top:14px;">Subject</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+        <span class="tag tag-science" style="font-size:12px;padding:7px 12px;border-radius:10px;cursor:pointer;">🔬 Science</span>
+        <span class="tag tag-math" style="font-size:12px;padding:7px 12px;border-radius:10px;cursor:pointer;">📐 Math</span>
+        <span class="tag tag-english" style="font-size:12px;padding:7px 12px;border-radius:10px;cursor:pointer;">📚 English</span>
+        <span class="tag tag-history" style="font-size:12px;padding:7px 12px;border-radius:10px;cursor:pointer;">🌍 History</span>
+      </div>
+
+      <p class="field-label">Urgency</p>
+      <div class="urgency-row" style="margin-bottom:14px;">
+        <button class="urg-btn selected" onclick="setUrgency(this,'low')">🟢 Low</button>
+        <button class="urg-btn" onclick="setUrgency(this,'medium')">🟡 Medium</button>
+        <button class="urg-btn" onclick="setUrgency(this,'high')">🔴 Urgent</button>
+      </div>
+
+      <div class="toggle-row" style="margin-bottom:14px;">
+        <div class="toggle-info">
+          <h4>🕶️ Post Anonymously</h4>
+          <p>Your name won't be shown to anyone</p>
+        </div>
+        <div class="toggle" id="anonToggle" onclick="toggleAnon()"></div>
+      </div>
+
+      <button class="primary-btn" onclick="submitQuestion()" id="post-btn">🚀 Post Question</button>
+    </div>
+  </div>
+
+  <!-- ════════════════ FEED ════════════════ -->
+  <div class="screen" id="screen-feed">
+    <div class="status-bar"><span>9:41</span><span>🔋 100%</span></div>
+    <div class="screen-header">
+      <button class="back-btn" onclick="goTo('screen-home',true)">←</button>
+      <span class="header-title">Question Feed</span>
+      <button class="header-action" onclick="showToast('🔔 Notifications on!')">🔔</button>
+    </div>
+    <div class="screen-body">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Search questions…" oninput="searchQuestions(this.value)" id="search-input">
+      </div>
+      <div class="filter-row">
+        <span class="chip active" onclick="setFilter(this,'all')" id="chip-all">All</span>
+        <span class="chip" onclick="setFilter(this,'trending')">🔥 Trending</span>
+        <span class="chip" onclick="setFilter(this,'answered')">✓ Answered</span>
+        <span class="chip" onclick="setFilter(this,'unanswered')">⏳ Pending</span>
+      </div>
+      <div style="padding:12px 20px 80px;" id="feed-list">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+    <button class="fab" onclick="goTo('screen-ask')" title="Ask a question">✏️</button>
+    <div class="bottom-nav">
+      <div class="nav-item" id="nav-home2" onclick="goTo('screen-home',true)"><span class="ni">🏠</span><span class="nl">Home</span><div class="nav-dot"></div></div>
+      <div class="nav-item active" id="nav-feed2" onclick="goTo('screen-feed')"><span class="ni">📋</span><span class="nl">Feed</span><div class="nav-dot"></div></div>
+      <div class="nav-item" id="nav-ask2" onclick="goTo('screen-ask')"><span class="ni">✏️</span><span class="nl">Ask</span><div class="nav-dot"></div></div>
+      <div class="nav-item" id="nav-profile2" onclick="goTo('screen-profile')"><span class="ni">👤</span><span class="nl">Profile</span><div class="nav-dot"></div></div>
+    </div>
+  </div>
+
+  <!-- ════════════════ ANSWER ════════════════ -->
+  <div class="screen" id="screen-answer">
+    <div class="status-bar"><span>9:41</span><span>🔋 100%</span></div>
+    <div class="screen-header">
+      <button class="back-btn" onclick="goTo('screen-feed',true)">←</button>
+      <span class="header-title">Answer</span>
+      <button class="header-action" onclick="showToast('🔖 Bookmarked!')">🔖</button>
+    </div>
+    <div class="screen-body" style="padding-bottom:20px;">
+      <div class="q-display">
+        <div class="lbl">📌 Question</div>
+        <p id="answer-question">Why does the sky appear blue during the day but orange at sunset?</p>
+      </div>
+
+      <div class="answer-card">
+        <div class="teacher-badge">
+          <div class="avatar">👩‍🏫</div>
+          <div class="info">
+            <h4>Ms. Priya Sharma <span class="verified">✓ Teacher</span></h4>
+            <p>Science · Posted 2 min ago</p>
+          </div>
+        </div>
+        <p class="answer-text">
+          Great question! This is all about <strong>Rayleigh scattering</strong>. ☀️<br><br>
+          Sunlight contains all colors of the visible spectrum. When it enters Earth's atmosphere, gas molecules scatter shorter wavelengths (blue light) much more than longer wavelengths (red/orange).<br><br>
+          At <strong>sunset</strong>, sunlight travels through a much thicker layer of atmosphere, so most blue light has already scattered away — leaving warm red and orange hues visible to us. 🌅<br><br>
+          <em>Think of it like a filter that gets stronger as the sun moves lower!</em>
+        </p>
+        <div class="divider"></div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:12px;color:var(--muted);">Was this helpful?</span>
+          <span style="font-size:18px;cursor:pointer;" onclick="showToast('👍 Feedback recorded!')">👍</span>
+          <span style="font-size:18px;cursor:pointer;" onclick="showToast('👎 Feedback recorded!')">👎</span>
+        </div>
+      </div>
+
+      <div class="reaction-row">
+        <button class="reaction-btn" onclick="react(this,'helpful')" id="btn-helpful">✅ Helpful</button>
+        <button class="reaction-btn" onclick="react(this,'bookmark')" id="btn-bookmark">🔖 Save</button>
+        <button class="reaction-btn" onclick="showToast('📤 Link copied!')">📤 Share</button>
+      </div>
+
+      <div style="margin:0 20px;">
+        <button class="primary-btn btn-green" style="margin-top:12px;" onclick="markHelped()">🎉 This helped me!</button>
+      </div>
+
+      <div style="padding:16px 20px 0;">
+        <p class="section-title" style="margin-top:0;">🔗 Related Topics</p>
+        <span class="related-pill">🌈 Light Spectrum</span>
+        <span class="related-pill">🔭 Atmosphere</span>
+        <span class="related-pill">🌊 Wave Physics</span>
+        <span class="related-pill">☀️ Optics</span>
+      </div>
+
+      <div style="padding:14px 20px 0;">
+        <p class="section-title" style="margin-top:0;">💬 Similar Questions</p>
+        <div class="card" onclick="showToast('Loading…')" style="font-size:13px;font-weight:500;color:var(--text);">How does a rainbow form after rain? 🌈</div>
+        <div class="card" onclick="showToast('Loading…')" style="font-size:13px;font-weight:500;color:var(--text);">Why does the moon look larger near the horizon? 🌕</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════ PROFILE ════════════════ -->
+  <div class="screen" id="screen-profile">
+    <div class="status-bar"><span>9:41</span><span>🔋 100%</span></div>
+    <div class="screen-body">
+      <div class="profile-hero">
+        <div class="profile-avatar">🦊</div>
+        <div class="profile-name">Anonymous Fox</div>
+        <div class="profile-badge">🔥 5-day streak · Curious Learner</div>
+      </div>
+
+      <div class="profile-stats">
+        <div class="pstat"><span class="pstat-num">12</span><span class="pstat-lbl">Questions Asked</span></div>
+        <div class="pstat"><span class="pstat-num">47</span><span class="pstat-lbl">Upvotes Given</span></div>
+        <div class="pstat"><span class="pstat-num">8</span><span class="pstat-lbl">Saved Answers</span></div>
+      </div>
+
+      <div style="padding:0 20px 20px;">
+        <p class="section-title" style="margin-top:0;">⚙️ Settings</p>
+        <div class="setting-row" onclick="toggleDark()">
+          <div class="setting-icon" style="background:var(--blue-light);">🌙</div>
+          <div class="setting-info"><h4>Dark Mode</h4><p>Switch between light & dark</p></div>
+          <span class="setting-chevron">›</span>
+        </div>
+        <div class="setting-row" onclick="showToast('🔔 Notification settings')">
+          <div class="setting-icon" style="background:#fef9c3;">🔔</div>
+          <div class="setting-info"><h4>Notifications</h4><p>Get notified when answered</p></div>
+          <span class="setting-chevron">›</span>
+        </div>
+        <div class="setting-row" onclick="showToast('🕶️ Always anonymous!')">
+          <div class="setting-icon" style="background:#f0fdf4;">🛡️</div>
+          <div class="setting-info"><h4>Privacy</h4><p>Your data is never shared</p></div>
+          <span class="setting-chevron">›</span>
+        </div>
+        <div class="setting-row" onclick="showToast('📤 Link copied!')">
+          <div class="setting-icon" style="background:#ede9fe;">📤</div>
+          <div class="setting-info"><h4>Share App</h4><p>Invite classmates to join</p></div>
+          <span class="setting-chevron">›</span>
+        </div>
+
+        <div class="safe-note" style="margin-top:12px;">
+          🔒 You are always 100% anonymous. Your real identity is never stored.
+        </div>
+      </div>
+    </div>
+    <div class="bottom-nav">
+      <div class="nav-item" onclick="goTo('screen-home',true)"><span class="ni">🏠</span><span class="nl">Home</span><div class="nav-dot"></div></div>
+      <div class="nav-item" onclick="goTo('screen-feed');renderFeed('all')"><span class="ni">📋</span><span class="nl">Feed</span><div class="nav-dot"></div></div>
+      <div class="nav-item" onclick="goTo('screen-ask')"><span class="ni">✏️</span><span class="nl">Ask</span><div class="nav-dot"></div></div>
+      <div class="nav-item active" id="nav-profile3"><span class="ni">👤</span><span class="nl">Profile</span><div class="nav-dot"></div></div>
+    </div>
+  </div>
+
+  <!-- ════════════════ LEADERBOARD ════════════════ -->
+  <div class="screen" id="screen-leaderboard">
+    <div class="status-bar"><span>9:41</span><span>🔋 100%</span></div>
+    <div class="screen-header">
+      <button class="back-btn" onclick="goTo('screen-home',true)">←</button>
+      <span class="header-title">🏆 Leaderboard</span>
+      <div style="width:38px;"></div>
+    </div>
+    <div class="screen-body">
+      <div class="lb-header">
+        <h2>Top Questions</h2>
+        <p>Ranked by community upvotes this week</p>
+      </div>
+      <div class="podium">
+        <div class="podium-item">
+          <div class="podium-avatar">🐧</div>
+          <span class="podium-rank">🥈</span><span class="podium-name">Anon Penguin</span><span class="podium-votes">31 votes</span>
+          <div class="podium-bar"></div>
+        </div>
+        <div class="podium-item">
+          <div class="podium-avatar">🦊</div>
+          <span class="podium-rank">🥇</span><span class="podium-name">Anon Fox</span><span class="podium-votes">42 votes</span>
+          <div class="podium-bar"></div>
+        </div>
+        <div class="podium-item">
+          <div class="podium-avatar">🦁</div>
+          <span class="podium-rank">🥉</span><span class="podium-name">Anon Lion</span><span class="podium-votes">25 votes</span>
+          <div class="podium-bar"></div>
+        </div>
+      </div>
+      <div style="padding:12px 20px 20px;">
+        <p class="section-title" style="margin-top:0;">📋 Full Rankings</p>
+        <div class="lb-row" onclick="openAnswer(1)">
+          <span class="lb-rank">4</span><div class="lb-avatar">🐨</div>
+          <div><div class="lb-name">Pythagorean theorem?</div><div class="lb-sub">Math · 14 asked</div></div>
+          <span class="lb-votes">⬆️ 18</span>
+        </div>
+        <div class="lb-row" onclick="openAnswer(5)">
+          <span class="lb-rank">5</span><div class="lb-avatar">🦄</div>
+          <div><div class="lb-name">What caused World War I?</div><div class="lb-sub">History · 11 asked</div></div>
+          <span class="lb-votes">⬆️ 14</span>
+        </div>
+        <div class="lb-row" onclick="openAnswer(6)">
+          <span class="lb-rank">6</span><div class="lb-avatar">🐙</div>
+          <div><div class="lb-name">Area under a curve?</div><div class="lb-sub">Math · 7 asked</div></div>
+          <span class="lb-votes">⬆️ 9</span>
+        </div>
+        <p class="section-title">📊 Teacher Poll</p>
+        <div class="poll-card">
+          <p class="poll-q">Which topic do you find most confusing?</p>
+          <div class="poll-opt" onclick="votePoll(this,62)"><div class="poll-bar" style="width:62%"></div><span>Photosynthesis</span><span class="poll-pct">62%</span></div>
+          <div class="poll-opt" onclick="votePoll(this,23)"><div class="poll-bar" style="width:23%"></div><span>Rayleigh Scattering</span><span class="poll-pct">23%</span></div>
+          <div class="poll-opt" onclick="votePoll(this,15)"><div class="poll-bar" style="width:15%"></div><span>Pythagorean Theorem</span><span class="poll-pct">15%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════ NOTIFICATIONS ════════════════ -->
+  <div class="screen" id="screen-notifications">
+    <div class="status-bar"><span>9:41</span><span>🔋 100%</span></div>
+    <div class="screen-header">
+      <button class="back-btn" onclick="goTo('screen-home',true)">←</button>
+      <span class="header-title">Notifications <span class="notif-badge">3</span></span>
+      <button class="header-action" onclick="clearNotifs()">✓ All</button>
+    </div>
+    <div class="screen-body" style="padding:14px 20px 20px;">
+      <p class="field-label">Today</p>
+      <div class="notif-item unread" onclick="openAnswer(1)">
+        <div class="notif-icon-wrap" style="background:#dcfce7;">✅</div>
+        <div><div class="notif-title">Your question was answered!</div><div class="notif-body">Ms. Priya answered: "Why does the sky appear blue…"</div><div class="notif-time">2 minutes ago</div></div>
+      </div>
+      <div class="notif-item unread" onclick="goTo('screen-feed')">
+        <div class="notif-icon-wrap" style="background:#EBF4FF;">🔥</div>
+        <div><div class="notif-title">Your question is trending!</div><div class="notif-body">"How does photosynthesis work?" got 10 new upvotes</div><div class="notif-time">15 minutes ago</div></div>
+      </div>
+      <div class="notif-item unread" onclick="goTo('screen-leaderboard')">
+        <div class="notif-icon-wrap" style="background:#fef9c3;">🏆</div>
+        <div><div class="notif-title">You're #1 on the leaderboard!</div><div class="notif-body">Your question has the most upvotes this week 🎉</div><div class="notif-time">1 hour ago</div></div>
+      </div>
+      <p class="field-label" style="margin-top:16px;">Earlier</p>
+      <div class="notif-item" onclick="goTo('screen-feed')">
+        <div class="notif-icon-wrap" style="background:#ede9fe;">⬆️</div>
+        <div><div class="notif-title">5 students upvoted your question</div><div class="notif-body">"What is the difference between speed and velocity?"</div><div class="notif-time">Yesterday</div></div>
+      </div>
+      <div class="notif-item" onclick="goTo('screen-profile')">
+        <div class="notif-icon-wrap" style="background:#fff7ed;">🔥</div>
+        <div><div class="notif-title">5-Day Streak! Keep going!</div><div class="notif-body">You've asked questions 5 days in a row. Amazing!</div><div class="notif-time">Yesterday</div></div>
+      </div>
+      <div class="notif-item" onclick="showToast('📢 Class reminder!')">
+        <div class="notif-icon-wrap" style="background:#fce7f3;">📢</div>
+        <div><div class="notif-title">Science Quiz tomorrow</div><div class="notif-body">Don't forget to review chapters 4–6!</div><div class="notif-time">2 days ago</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
