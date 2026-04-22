@@ -1,6 +1,6 @@
-# 🎓 Silent Students
+# 💬 AADAT — Ask Any Doubt Any Time
 
-> **Ask freely. Learn without fear.**
+> **Ask Any Doubt. Any Time. Always Anonymous.**
 
 A beautifully designed, anonymous classroom Q&A web app prototype — built for psychological safety and fearless learning.
 
@@ -66,10 +66,10 @@ open index.html    # Mac
 
 ## 🏫 Use Case
 
-Built for schools and colleges where students are afraid to ask questions in class. Silent Students removes that fear completely — every question is anonymous, moderated, and answered by verified teachers.
+Built for schools and colleges where students are afraid to ask questions in class. AADAT removes that fear completely — every question is anonymous, moderated, and answered by verified teachers.
 
 ---
 
 ## 📄 License
 
-MIT © 2026 Silent Students
+MIT © 2026 AADAT

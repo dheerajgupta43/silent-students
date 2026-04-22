@@ -1,7 +1,7 @@
 {
-  "name": "Silent Students",
-  "short_name": "SilentStudents",
-  "description": "Ask freely. Learn without fear. Anonymous classroom Q&A.",
+  "name": "AADAT – Ask Any Doubt Any Time",
+  "short_name": "AADAT",
+  "description": "Ask Any Doubt, Any Time — anonymous classroom Q&A for fearless learning.",
   "start_url": "/index.html",
   "display": "standalone",
   "background_color": "#0f172a",
